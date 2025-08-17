@@ -1,0 +1,353 @@
+<!DOCTYPE html> <!--huerfana-->
+<html lang="es"> <!--Compuesta-->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokemones 2020</title>
+    <style>
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+        }
+
+        body {
+            overflow: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .titulo {
+            align-items: center;
+            text-align: center;
+            font-size: 3rem;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            background-color: #ffffff;
+            color: rgb(0, 0, 0);
+            box-shadow: inset 0 8px 10px #888888;
+        }
+
+        .videofondo {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+
+        h1 {
+            margin: 0;
+        }
+
+        .pokemones {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            justify-content: center;
+            padding: 1rem;
+            position: relative;
+        }
+
+        .personajes {
+            margin: 2rem;
+            display: flex;
+            flex-direction: row;
+            gap: 2rem;
+            list-style: none;
+            /*Se quitan los punticos que iban junto al nombre del personaje*/
+            position: relative;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            font-size: 0.8rem;
+        }
+
+        .pikachu,
+        .charizard,
+        .charmander,
+        .bulbasaur,
+        .mewtwo {
+            width: 150px;
+            height: 150px;
+            border: 2px solid #ed7ea4;
+            border-radius: 10%;
+            background-color: #ffccdd;
+            padding: 0 0 2rem 0;
+            /*arriba, derecha, abajo, izquierda, va en las manecillas del reloj, para centrar los personajes*/
+            transition: all 0.5s ease;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .pikachu .video {
+            opacity: 0;
+        }
+
+        .pikachu:hover .video {
+            opacity: 1;
+            margin-left: -6.3rem;
+            width: 200px;
+            height: 200px;
+            box-shadow: 0 8px 10px #ec8fd5;
+        }
+
+        .pikachu .audio {
+            display: none;
+        }
+
+        .pikachu:hover .audio {
+            display: block;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: transparent;
+            padding: 0.5rem;
+        }
+
+        .pikachu:hover .image {
+            opacity: 0;
+        }
+
+        .pikachu:hover {
+            width: 250px;
+            height: 250px;
+            transition: all 0.5s ease;
+        }
+
+        .charizard .video {
+            opacity: 0;
+        }
+
+        .charizard:hover .video {
+            opacity: 1;
+            margin-left: -6.3rem;
+            width: 200px;
+            height: 200px;
+            box-shadow: 0 8px 10px #ec8fd5;
+        }
+
+        .charizard .audio {
+            display: none;
+        }
+
+        .charizard:hover .audio {
+            display: block;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: transparent;
+            padding: 0.5rem;
+        }
+
+        .charizard:hover .image {
+            opacity: 0;
+        }
+
+        .charizard:hover {
+            width: 250px;
+            height: 250px;
+            transition: all 0.5s ease;
+        }
+
+
+        .charmander .video {
+            opacity: 0;
+        }
+
+        .charmander:hover .video {
+            opacity: 1;
+            margin-left: -6.3rem;
+            width: 200px;
+            height: 200px;
+            box-shadow: 0 8px 10px #ec8fd5;
+        }
+
+        .charmander .audio {
+            display: none;
+        }
+
+        .charmander:hover .audio {
+            display: block;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: transparent;
+            padding: 0.5rem;
+        }
+
+        .charmander:hover .image {
+            opacity: 0;
+        }
+
+        .charmander:hover {
+            width: 250px;
+            height: 250px;
+            transition: all 0.5s ease;
+        }
+
+        .bulbasaur .video {
+            opacity: 0;
+        }
+
+        .bulbasaur:hover .video {
+            opacity: 1;
+            margin-left: -6.3rem;
+            width: 200px;
+            height: 200px;
+            box-shadow: 0 8px 10px #ec8fd5;
+        }
+
+        .bulbasaur .audio {
+            display: none;
+        }
+
+        .bulbasaur:hover .audio {
+            display: block;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: transparent;
+            padding: 0.5rem;
+        }
+
+        .bulbasaur:hover .image {
+            opacity: 0;
+        }
+
+        .bulbasaur:hover {
+            width: 250px;
+            height: 250px;
+            transition: all 0.5s ease;
+        }
+
+        .mewtwo .video {
+            opacity: 0;
+        }
+
+        .mewtwo:hover .video {
+            opacity: 1;
+            margin-left: -6.3rem;
+            width: 200px;
+            height: 200px;
+            box-shadow: 0 8px 10px #ec8fd5;
+        }
+
+        .mewtwo .audio {
+            display: none;
+        }
+
+        .mewtwo:hover .audio {
+            display: block;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: transparent;
+            padding: 0.5rem;
+        }
+
+        .mewtwo:hover .image {
+            opacity: 0;
+        }
+
+        .mewtwo:hover {
+            width: 250px;
+            height: 250px;
+            transition: all 0.5s ease;
+        }
+
+        .pikachu img,
+        .charizard img,
+        .charmander img,
+        .bulbasaur img,
+        .mewtwo img {
+            width: 100px;
+            height: 100px;
+            transition: opacity 0.3s ease;
+            position: absolute;
+            margin-left: -3rem;
+        }
+
+
+        footer {
+            padding-bottom: 1rem;
+            background-color: white;
+            color: black;
+            text-align: center;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            box-shadow: inset 0 8px 10px #888888;
+        }
+
+        footer a {
+            color: #c71a93;
+            text-decoration: none;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            margin: 0 1rem;
+            transition: color 0.3s;
+        }
+
+        footer a:hover {
+            color: #821ac7;
+        }
+
+    </style>
+</head>
+
+<body>
+    <div class="titulo">
+        <h1>Pokemones mamones</h1>
+    </div>
+    <div class="pokemones">
+        <video src="images/fondogalaxia.mp4" autoplay muted loop class="videofondo"></video>
+        <ul class="personajes">
+            <li class="pikachu">
+                <h2>Pikachu</h2>
+                <img src="images/pikachu.png" alt="" class="image">
+                <img src="images/pikachugif.gif" alt="" class="video">
+                <audio src="images/PikachuSound.mp3" class="audio" controls></audio>
+            </li>
+            <li class="charizard">
+                <h2>Charizard</h2>
+                <img src="images/charizard.png" alt="" class="image">
+                <img src="images/charizardgif.gif" alt="" class="video">
+                <audio src="images/CharizardSound.mp3" class="audio" controls></audio>
+            </li>
+            <li class="charmander">
+                <h2>Charmander</h2>
+                <img src="images/charmander.png" alt="" class="image">
+                <img src="images/charmandergif.gif" alt="" class="video">
+                <audio src="images/CharmanderSound.mp3" class="audio" controls></audio>
+            </li>
+            <li class="bulbasaur">
+                <h2>Bulbasaur</h2>
+                <img src="images/bulbasaur.png" alt="" class="image">
+                <img src="images/bulbasaurgif.gif" alt="" class="video">
+                <audio src="images/BulbasaurSound.mp3" class="audio" controls></audio>
+            </li>
+            <li class="mewtwo">
+                <h2>Mewtwo</h2>
+                <img src="images/mewtwo.png" alt="" class="image">
+                <img src="images/mewtwogif.gif" alt="" class="video">
+                <audio src="images/MewtwoSound.mp3" class="audio" controls></audio>
+            </li>
+        </ul>
+    </div>
+    <footer>
+        <p>Mi página de Pokemones</p>
+        <div>
+            <a href="https://www.instagram.com/valen_21__/" target="_blank">Instagram</a>
+            <a href="https://web.facebook.com/valentina.urrego.581857/" target="_blank">Facebook</a>
+            <a href="https://www.tiktok.com/@valenurrego21" target="_blank">Tik Tok</a>
+        </div>
+    </footer>
+</body>
+
+</html>
