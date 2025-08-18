@@ -13,10 +13,14 @@
         }
 
         body {
-            overflow: hidden;
             min-height: 100vh;
-            display: flex;
-            flex-direction: column;
+            margin: 0;
+            display: grid;
+            grid-template-rows: auto 1fr auto;
+            /* título, contenido, footer */
+            grid-template-columns: 1fr;
+            overflow: visible;
+            /* permite que el contenido crezca */
         }
 
         .titulo {
@@ -54,14 +58,40 @@
 
         .personajes {
             margin: 2rem;
-            display: flex;
-            flex-direction: row;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
             gap: 2rem;
             list-style: none;
-            /*Se quitan los punticos que iban junto al nombre del personaje*/
             position: relative;
             font-family: Verdana, Geneva, Tahoma, sans-serif;
             font-size: 0.8rem;
+        }
+
+        @media (max-width: 600px) {
+
+            body {
+                /* Ajusta según tu diseño */
+                overflow-y: auto;
+            }
+
+            .personajes {
+                grid-template-columns: 1fr;
+                grid-template-rows: repeat(5, 1fr);
+                gap: 1rem;
+                align-items: center;
+                max-height: 70vh;
+            }
+
+            .footer,
+            footer {
+                display: none;
+            }
+
+            .titulo {
+                font-size: 0.5rem;
+                padding: 0.5rem;
+
+            }
         }
 
         .pikachu,
@@ -280,10 +310,9 @@
             background-color: white;
             color: black;
             text-align: center;
-            position: fixed;
-            bottom: 0;
             width: 100%;
             box-shadow: inset 0 8px 10px #888888;
+            position: static;
         }
 
         footer a {
@@ -297,7 +326,6 @@
         footer a:hover {
             color: #821ac7;
         }
-
     </style>
 </head>
 
